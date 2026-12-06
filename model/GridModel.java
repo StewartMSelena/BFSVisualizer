@@ -5,6 +5,8 @@ package model;
 public class GridModel {
     
     private final GridSquare[][] gridSquares; // 2D array to hold the grid squares
+    private GridSquare startSquare;
+    private GridSquare goalSquare;
     
     // create grid with given number of rows and columns
     public GridModel(int rows, int cols) {
@@ -33,5 +35,35 @@ public class GridModel {
     // return the GridSquare object at the given row and column.
     public GridSquare getSquareAt(int row, int col) {
         return gridSquares[row][col];
+    }
+
+    public GridSquare getStartSquare() {
+        return startSquare;
+    }
+
+    public GridSquare getGoalSquare() {
+        return  goalSquare;
+    }
+
+    public boolean setStartSquare(int row, int col) {
+        GridSquare potentialStart = getSquareAt(row, col);
+
+        if (potentialStart == goalSquare) {
+            return false;
+        }
+
+        startSquare = potentialStart;
+        return true;
+    }
+
+    public boolean setGoalSquare(int row, int col) {
+        GridSquare potentialGoal = getSquareAt(row, col);
+
+        if (potentialGoal == startSquare) {
+            return false;
+        }
+
+        goalSquare = potentialGoal;
+        return true;
     }
 }
