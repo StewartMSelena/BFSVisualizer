@@ -57,9 +57,7 @@ public class BFSVisualizer extends JFrame {
         bottomPanel.add(resetButton); // add the reset button to the bottom panel
 
         add(bottomPanel, BorderLayout.SOUTH); // adds the bottom panel to the south of the frame
-    
-
-        setVisible(true);          
+             
     }
 
     // add method for controller to attach listeners

@@ -45,18 +45,11 @@ public class GridModel {
         return  goalSquare;
     }
 
-    public boolean setStartSquare(int row, int col) {
-        GridSquare potentialStart = getSquareAt(row, col);
-
-        if (potentialStart == goalSquare) {
-            return false;
-        }
-
-        startSquare = potentialStart;
-        return true;
+    public void setStartSquare(int row, int col) {
+        startSquare = getSquareAt(row, col);
     }
 
-    public boolean setGoalSquare(int row, int col) {
+    public boolean trySetGoalSquare(int row, int col) {
         GridSquare potentialGoal = getSquareAt(row, col);
 
         if (potentialGoal == startSquare) {
@@ -65,5 +58,16 @@ public class GridModel {
 
         goalSquare = potentialGoal;
         return true;
+    }
+
+    public void reset() {
+        startSquare = null;
+        goalSquare = null;
+
+        for (int row = 0; row < getRows(); row++) {
+            for (int col = 0; col < getCols(); col++) {
+                gridSquares[row][col].setVisited(false);
+            }
+        }
     }
 }
