@@ -2,7 +2,7 @@ package view; //draw things and receive clicks
 
 import javax.swing.*;
 
-import model.GridSquare;
+import model.GridModel;
 
 import java.awt.*;
 
@@ -13,13 +13,11 @@ public class BFSVisualizer extends JFrame {
     private JPanel bottomPanel;
     private JButton startButton;
     private JButton resetButton;
-    private GridSquare[][] gridSquares; // stores the data for each square in the grid
     private JButton[][] squareButtons; // stores the buttons for each square in the grid
 
-    public BFSVisualizer() {
-
-        int rows = 25;
-        int cols = 25;
+    public BFSVisualizer(GridModel gridModel) {
+        int rows = gridModel.getRows(); // get the number of rows in the grid
+        int cols = gridModel.getCols(); // get the number of columns in the grid
 
         setTitle("BFS Visualizer");
         setSize(800, 800);
@@ -32,10 +30,7 @@ public class BFSVisualizer extends JFrame {
         
         for (int row = 0; row < rows; row++){ // for every (x, y) coordinate in the grid,
             for (int col = 0; col< cols; col++){
-                GridSquare square = new GridSquare(col, row); // create a Gridsquare at that coordinate
                 JButton squareButton = new JButton(); // create a button for that square
-                
-                gridSquares[row][col] = square; // and store the square at its (row, col) position in the 2D array
                 squareButtons[row][col] = squareButton; // and store the button at its (row, col) position in the 2D array
                 centerPanel.add(squareButton); // add the button to the center panel
             }
