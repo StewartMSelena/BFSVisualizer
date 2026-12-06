@@ -1,6 +1,6 @@
 package model;
 
-public class GridSquare {  //make a custom button
+public class GridSquare {  
     private int xcoord;
     private int ycoord;
     private boolean visited;
