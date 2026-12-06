@@ -69,6 +69,20 @@ public class BFSVisualizer extends JFrame {
         squareButtons[row][col].setBackground(color);
         squareButtons[row][col].setOpaque(true);
     }
+    // methods for the controlelr to access the Reset Button
+    public JButton getResetButton() {
+        return resetButton;
+    }
+
+    public void resetSquareColors() {
+        Color defaultColor = UIManager.getColor("Button.background");
+
+        for (int row = 0; row < squareButtons.length; row++) {
+            for (int col = 0; col < squareButtons[row].length; col++) {
+                squareButtons[row][col].setBackground(defaultColor);
+            }
+        }
+    }
     
     
 }

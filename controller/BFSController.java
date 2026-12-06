@@ -23,6 +23,7 @@ public class BFSController {
                     handleSquareClick(clickedRow, clickedCol));
             }
         }
+        bfsVisualizer.getResetButton().addActionListener(event -> resetGrid());
     }
 
     private void handleSquareClick(int row, int col) {
@@ -36,5 +37,10 @@ public class BFSController {
                 bfsVisualizer.setSquareColor(row, col, Color.RED);
             }
         }
+    }
+
+    private void resetGrid() {
+        gridModel.reset();
+        bfsVisualizer.resetSquareColors();
     }
 }
