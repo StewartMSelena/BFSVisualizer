@@ -1,13 +1,12 @@
-package view;
+package view; //draw things and receive clicks
 
 import javax.swing.*;
 
 import model.GridSquare;
 
 import java.awt.*;
-import java.awt.event.ActionListener;
 
-public class BFSVisualizer extends JFrame implements ActionListener{
+public class BFSVisualizer extends JFrame {
 
     private JPanel topPanel;
     private JPanel centerPanel;
@@ -29,7 +28,6 @@ public class BFSVisualizer extends JFrame implements ActionListener{
         setLayout(new BorderLayout()); //not really needed, done by default but here for clarity
 
         centerPanel = new JPanel(new GridLayout(rows, cols)); //create panel that lays out componets in rows and cols
-        gridSquares = new GridSquare[rows][cols]; // creates 2D array to keep track of each square
         squareButtons = new JButton[rows][cols]; // creates 2D array to keep track of each square button    
         
         for (int row = 0; row < rows; row++){ // for every (x, y) coordinate in the grid,
@@ -56,13 +54,11 @@ public class BFSVisualizer extends JFrame implements ActionListener{
         bottomPanel.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0)); // add some padding to the top of the bottom panel
 
         startButton = new JButton("Start BFS"); // create a start button
-        startButton.addActionListener(this); // add action listener to the start button
-
+        
         bottomPanel.add(startButton); // add the start button to the bottom panel
 
         resetButton = new JButton("Reset"); // create a rest button
-        resetButton.addActionListener(this); // add action listener to the reset button
-
+        
         bottomPanel.add(resetButton); // add the reset button to the bottom panel
 
         add(bottomPanel, BorderLayout.SOUTH); // adds the bottom panel to the south of the frame
