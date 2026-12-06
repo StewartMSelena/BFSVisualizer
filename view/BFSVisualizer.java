@@ -61,6 +61,16 @@ public class BFSVisualizer extends JFrame {
 
         setVisible(true);          
     }
+
+    // add method for controller to attach listeners
+    public JButton getSquareButton(int row, int col) {
+        return squareButtons[row][col];
+    }
+    // add method for controller to tell the view how to display a selected tile
+    public void setSquareColor(int row, int col, Color color) {
+        squareButtons[row][col].setBackground(color);
+        squareButtons[row][col].setOpaque(true);
+    }
     
     
 }
